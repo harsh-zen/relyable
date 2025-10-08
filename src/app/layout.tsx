@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Adorable",
+  title: "Relyable",
   description: "Open Source AI App Builder",
   manifest: "/manifest.json",
   // viewport: {
@@ -45,7 +45,7 @@ export default function RootLayout({
       </head> */}
       <body
         className={cn(
-          `${geistSans.variable} ${geistMono.variable} antialiased`
+          `${geistSans.variable} ${geistMono.variable} antialiased`,
         )}
       >
         <ThemeProvider

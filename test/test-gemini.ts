@@ -10,15 +10,17 @@ async function testGeminiIntegration() {
 
   // Check if API key is set
   if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-    console.error("❌ Error: GOOGLE_GENERATIVE_AI_API_KEY is not set in .env file");
+    console.error(
+      "❌ Error: GOOGLE_GENERATIVE_AI_API_KEY is not set in .env file",
+    );
     process.exit(1);
   }
 
   console.log("✅ API Key found");
-  console.log("🤖 Model: gemini-2.0-flash-exp\n");
+  console.log("🤖 Model: gemini-flash-latest\n");
 
   try {
-    const model = google("gemini-2.0-flash-exp");
+    const model = google("gemini-flash-latest");
 
     console.log("📤 Sending test message...");
     const { text } = await generateText({
@@ -34,7 +36,9 @@ async function testGeminiIntegration() {
     console.error(error.message);
 
     if (error.message.includes("API key")) {
-      console.error("\n💡 Make sure your GOOGLE_GENERATIVE_AI_API_KEY is valid");
+      console.error(
+        "\n💡 Make sure your GOOGLE_GENERATIVE_AI_API_KEY is valid",
+      );
     }
 
     process.exit(1);

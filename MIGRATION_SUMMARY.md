@@ -23,12 +23,12 @@ Successfully migrated the Adorable AI app builder from using Anthropic's Claude 
 - Changed from `import { anthropic } from "@ai-sdk/anthropic"`
 - To: `import { google } from "@ai-sdk/google"`
 - Updated model export from `ANTHROPIC_MODEL` to `GOOGLE_MODEL`
-- Changed model from `claude-4-sonnet-20250514` to `gemini-2.0-flash-exp`
+- Changed model from `claude-4-sonnet-20250514` to `gemini-flash-latest`
 
 #### `src/mastra/agents/builder.ts`
 - Changed from `import { anthropic } from "@ai-sdk/anthropic"`
 - To: `import { google } from "@ai-sdk/google"`
-- Updated agent model from `anthropic("claude-3-7-sonnet-20250219")` to `google("gemini-2.0-flash-exp")`
+- Updated agent model from `anthropic("claude-3-7-sonnet-20250219")` to `google("gemini-flash-latest")`
 
 #### `src/lib/README.md`
 - Updated code examples to use Google Gemini instead of Anthropic
@@ -90,7 +90,7 @@ Test result: **PASSED** ✅
 
 ## 🚀 Model Information
 
-**Current Model:** `gemini-2.0-flash-exp`
+**Current Model:** `gemini-flash-latest`
 - Fast response times
 - Experimental Gemini 2.0 model
 - Good for app building use cases

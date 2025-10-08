@@ -85,7 +85,7 @@ npx tsx test/test-gemini.ts
 You should see:
 ```
 ✅ API Key found
-🤖 Model: gemini-2.0-flash-exp
+🤖 Model: gemini-flash-latest
 📤 Sending test message...
 📥 Response received:
 Hello from Gemini!

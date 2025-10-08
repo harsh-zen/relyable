@@ -4,10 +4,16 @@ import { z } from "zod";
 import OpenAI from "openai";
 import { FreestyleDevServerFilesystem } from "freestyle-sandboxes";
 
-const openai = new OpenAI({
-  apiKey: process.env.MORPH_API_KEY,
-  baseURL: "https://api.morphllm.com/v1",
-});
+const getOpenAIClient = () => {
+  const apiKey = process.env.MORPH_API_KEY;
+  if (!apiKey) {
+    throw new Error("MORPH_API_KEY environment variable is not set");
+  }
+  return new OpenAI({
+    apiKey,
+    baseURL: "https://api.morphllm.com/v1",
+  });
+};
 
 export const morphTool = (fs: FreestyleDevServerFilesystem) =>
   createTool({
@@ -19,23 +25,25 @@ export const morphTool = (fs: FreestyleDevServerFilesystem) =>
       instructions: z
         .string()
         .describe(
-          "A single sentence instruction describing what you are going to do for the sketched edit. This is used to assist the less intelligent model in applying the edit. Use the first person to describe what you are going to do. Use it to disambiguate uncertainty in the edit."
+          "A single sentence instruction describing what you are going to do for the sketched edit. This is used to assist the less intelligent model in applying the edit. Use the first person to describe what you are going to do. Use it to disambiguate uncertainty in the edit.",
         ),
       code_edit: z
         .string()
         .describe(
-          "Specify ONLY the precise lines of code that you wish to edit. NEVER specify or write out unchanged code. Instead, represent all unchanged code using the comment of the language you're editing in - example: // ... existing code ..."
+          "Specify ONLY the precise lines of code that you wish to edit. NEVER specify or write out unchanged code. Instead, represent all unchanged code using the comment of the language you're editing in - example: // ... existing code ...",
         ),
     }),
     execute: async ({
       context: { target_file, instructions, code_edit: editSnippet },
     }) => {
+      const openai = getOpenAIClient();
+
       let file;
       try {
         file = await fs.readFile(target_file);
       } catch (error) {
         throw new Error(
-          `File not found: ${target_file}. Error message: ${error instanceof Error ? error.message : String(error)}`
+          `File not found: ${target_file}. Error message: ${error instanceof Error ? error.message : String(error)}`,
         );
       }
       const response = await openai.chat.completions.create({

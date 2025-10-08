@@ -33,7 +33,7 @@ import { sendMessageWithStreaming } from "@/lib";
 // Create your custom agent
 const myCustomAgent = new Agent({
   name: "MyCustomAgent",
-  model: google("gemini-2.0-flash-exp"),
+  model: google("gemini-flash-latest"),
   instructions: "Your custom instructions here",
   memory: new Memory({
     options: { lastMessages: 1000 },
